@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DOM transform prototype</title>
+<meta name="claude:search" content="An interactive prototype that animates one web view into another by working out which elements match. Pick a before-and-after pair, play it, swap the matching routine, tune its weights, and see which nodes were paired and how long each step took. Terracotta stage above a white inspection panel. Also: DOM diff, shared element transition, FLIP animation, morph.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top">
+  <h1>DOM transform prototype</h1>
+  <p id="note"></p>
+  <nav id="scenarios" aria-label="Examples"></nav>
+</header>
+<section class="stagearea" aria-label="Stage"><div id="stage"></div>
+  <div class="controls">
+    <button id="play" class="go">Play</button>
+    <label>Matcher <select id="matcher"></select></label>
+    <label>Speed <select id="speed"><option value="1">Full</option><option value="4">1/4</option><option value="12">1/12</option></select></label>
+  </div>
+</section>
+<section class="panel">
+  <div class="figures" id="figures" aria-live="polite"></div>
+  <div class="maps">
+    <figure><figcaption>Before</figcaption><svg id="mapFrom"></svg></figure>
+    <figure><figcaption>After</figcaption><svg id="mapTo"></svg></figure>
+  </div>
+  <p class="key"><span class="sure">Certain match</span><span class="guess">Scored match</span><span class="none">Fades</span><span class="bad">Wrong match</span></p>
+  <p id="why">Point at or tap a node to see its partner and why it was chosen.</p>
+  <div class="split">
+    <div><h2>Time per step</h2><div id="times"></div><p class="dim">On this device, for the last run.</p></div>
+    <div><h2>Tune the default matcher</h2><div id="sliders"></div><button id="reset" class="plain">Reset</button></div>
+  </div>
+</section>
+<section class="panel code">
+  <h2>Swap it or extend it</h2>
+  <pre><code>// Swap the whole routine: any function of two plain snapshots
+transform(from, to, { matcher: (a, b) =&gt; [{ from: 0, to: 0, score: 1, reason: "mine" }] })
+
+// Teach the default a new way to compare nodes
+const byShape = { name: "shape", weight: 1, compare: (a, b) =&gt; a.hasBox === b.hasBox ? 1 : 0 }
+transform(from, to, { matcher: layeredMatcher({ signals: [...defaultSignals, byShape] }) })
+
+// Add, remove or reorder its steps
+layeredMatcher({ passes: [pairRoots, pairKeys, myPass, ...defaultPasses.slice(2)] })</code></pre>
+</section>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>
